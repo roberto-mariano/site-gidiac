@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEG 2026 — Materiais digitais para o ensino de Cálculo</title>
+<meta name="description" content="PEG 2026 da UERN: materiais digitais para o ensino de Cálculo, e-book interativo, GeoGebra e formação inicial de professores de Matemática.">
+<style>
+  :root{
+    --azul:#0f3d6e;
+    --azul-escuro:#0a2d54;
+    --azul-claro:#e8eef5;
+    --cinza:#4a4a4a;
+    --cinza-suave:#f5f5f5;
+    --borda:#d4d4d4;
+    --destaque:#c9a227;
+    --texto:#222;
+    --branco:#fff;
+    --largura-lateral:280px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Georgia, 'Times New Roman', serif;
+    color:var(--texto);
+    line-height:1.65;
+    background:var(--branco);
+  }
+
+  aside{
+    position:fixed; top:0; left:0;
+    width:var(--largura-lateral); height:100vh;
+    background:var(--azul); color:var(--branco);
+    overflow-y:auto; border-right:4px solid var(--destaque);
+    display:flex; flex-direction:column;
+  }
+  aside::-webkit-scrollbar{width:6px}
+  aside::-webkit-scrollbar-track{background:var(--azul-escuro)}
+  aside::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:3px}
+
+  .lateral-cabecalho{padding:1.8rem 1.5rem 1.5rem; border-bottom:1px solid rgba(255,255,255,.15)}
+  .link-hub{
+    display:inline-block; color:rgba(255,255,255,.75); text-decoration:none;
+    font-size:.8rem; margin-bottom:.9rem; border-bottom:1px solid rgba(255,255,255,.3);
+    padding-bottom:2px; font-family:Georgia,serif;
+  }
+  .link-hub:hover{color:var(--branco); border-color:var(--destaque)}
+  .lateral-marca{font-size:.72rem; letter-spacing:1.5px; text-transform:uppercase; opacity:.75; margin-bottom:.6rem; line-height:1.4}
+  .lateral-titulo{font-size:1.05rem; line-height:1.35; font-weight:normal; margin-bottom:.4rem}
+  .lateral-subtitulo{font-size:.82rem; opacity:.85; font-style:italic; line-height:1.4}
+
+  nav.lateral-nav{padding:1rem 0; flex:1}
+  nav.lateral-nav a{
+    display:block; padding:.7rem 1.5rem; color:var(--branco); text-decoration:none;
+    font-family:Georgia, serif; font-size:.92rem; border-left:3px solid transparent;
+    transition:background .2s, border-color .2s; opacity:.85;
+  }
+  nav.lateral-nav a:hover{background:rgba(255,255,255,.08); opacity:1}
+  nav.lateral-nav a.ativo{background:rgba(201,162,39,.15); border-left-color:var(--destaque); opacity:1; font-weight:bold}
+  nav.lateral-nav .numero{display:inline-block; width:1.4rem; color:var(--destaque); font-size:.85rem}
+
+  .lateral-rodape{padding:1rem 1.5rem; font-size:.75rem; opacity:.7; border-top:1px solid rgba(255,255,255,.15); line-height:1.5}
+
+  main{margin-left:var(--largura-lateral); padding:2.5rem 3rem 4rem; max-width:900px}
+
+  section{margin-bottom:3.5rem; scroll-margin-top:1rem}
+  section h2{font-size:1.65rem; color:var(--azul); border-bottom:2px solid var(--destaque); padding-bottom:.4rem; margin-bottom:1.3rem; font-weight:normal}
+  section h3{font-size:1.18rem; color:var(--azul); margin-top:1.8rem; margin-bottom:.7rem; font-weight:bold}
+  section p{margin-bottom:1rem; text-align:justify}
+  section ul, section ol{margin-left:1.5rem; margin-bottom:1rem}
+  section li{margin-bottom:.5rem; text-align:justify}
+
+  .card-info{background:var(--cinza-suave); border-left:4px solid var(--azul); padding:1.2rem 1.4rem; margin:1.5rem 0; border-radius:0 4px 4px 0}
+  .card-info strong{color:var(--azul)}
+  .card-alerta{background:#fff8e6; border-left:4px solid var(--destaque); padding:1.2rem 1.4rem; margin:1.5rem 0; border-radius:0 4px 4px 0}
+
+  .grid-etapas{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:1rem; margin:1.5rem 0}
+  .etapa{background:var(--cinza-suave); padding:1.2rem; border-top:3px solid var(--azul); border-radius:0 0 4px 4px}
+  .etapa .numero{color:var(--destaque); font-size:.8rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:.3rem; font-weight:bold}
+  .etapa h4{color:var(--azul); font-size:1.02rem; margin-bottom:.5rem}
+  .etapa p{font-size:.88rem; margin-bottom:.3rem}
+  .etapa .periodo{font-size:.78rem; color:var(--cinza); margin-top:.6rem; font-style:italic}
+
+  table{width:100%; border-collapse:collapse; margin:1rem 0 1.5rem; font-size:.92rem}
+  th, td{padding:.7rem .8rem; border:1px solid var(--borda); text-align:left; vertical-align:top}
+  th{background:var(--azul); color:var(--branco); font-weight:normal; text-align:left}
+  tr:nth-child(even) td{background:var(--cinza-suave)}
+
+  .conceito-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin:1.5rem 0}
+  .conceito{padding:1rem 1.2rem; background:var(--cinza-suave); border-radius:4px; border-left:3px solid var(--azul)}
+  .conceito h4{color:var(--azul); font-size:.98rem; margin-bottom:.4rem}
+  .conceito p{font-size:.87rem; line-height:1.55; margin-bottom:0}
+
+  .papel{display:flex; gap:1.2rem; padding:1rem 0; border-bottom:1px solid var(--borda)}
+  .papel:last-child{border-bottom:none}
+  .papel .icone{width:38px; height:38px; background:var(--azul); color:var(--branco); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-weight:bold; font-size:.9rem}
+  .papel .desc h4{color:var(--azul); margin-bottom:.3rem; font-size:1rem}
+  .papel .desc p{font-size:.9rem; margin-bottom:0}
+
+  .destaque-frase{font-style:italic; color:var(--cinza); border-left:3px solid var(--destaque); padding:.4rem 1rem; margin:1.2rem 0; font-size:.98rem}
+
+  .btn-menu{display:none; position:fixed; top:1rem; left:1rem; z-index:200; background:var(--azul); color:var(--branco); border:none; padding:.6rem .9rem; border-radius:4px; font-size:1.1rem; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .overlay-mobile{display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:99}
+
+  @media (max-width:900px){
+    .btn-menu{display:block}
+    aside{transform:translateX(-100%); transition:transform .3s ease; z-index:150; width:280px}
+    aside.aberta{transform:translateX(0)}
+    .overlay-mobile.visivel{display:block}
+    main{margin-left:0; padding:4.5rem 1.5rem 3rem}
+    section h2{font-size:1.4rem}
+  }
+</style>
+</head>
+<body>
+<button class="btn-menu" id="btnMenu" aria-label="Abrir menu" aria-controls="lateral" aria-expanded="false">☰ Menu</button>
+<div class="overlay-mobile" id="overlayMobile"></div>
+<aside id="lateral">
+  <div class="lateral-cabecalho">
+    <a href="../#projetos" class="link-hub">&larr; Projetos do GIDIAC</a>
+    <div class="lateral-marca">UERN · PEG 2026</div>
+    <h1 class="lateral-titulo">Materiais digitais para o ensino de Cálculo</h1>
+    <div class="lateral-subtitulo">Expansão modular do e-book interativo e guia instrucional para a licenciatura em Matemática</div>
+  </div>
+  <nav class="lateral-nav" aria-label="Seções do projeto">
+    <a href="#visao" class="link-nav"><span class="numero">01</span>Visão geral</a>
+    <a href="#objetivos" class="link-nav"><span class="numero">02</span>Objetivos</a>
+    <a href="#desenvolvimento" class="link-nav"><span class="numero">03</span>Desenvolvimento</a>
+    <a href="#produtos" class="link-nav"><span class="numero">04</span>Produtos</a>
+    <a href="#publicacao" class="link-nav"><span class="numero">05</span>Publicação</a>
+    <a href="#vinculacao" class="link-nav"><span class="numero">06</span>Vinculação</a>
+  </nav>
+  <div class="lateral-rodape">Departamento de Matemática e Estatística<br>Campus Avançado de Patu<br>UERN</div>
+</aside>
+<main>
+<section id="visao">
+  <h2>Visão geral</h2>
+  <p>O projeto <strong>Materiais digitais para o ensino de Cálculo: desenvolvendo uma expansão modular do e-book interativo e guia instrucional para a licenciatura em Matemática</strong> integra o Programa de Ensino de Graduação (PEG) da UERN. Dá continuidade à produção do e-book de Cálculo Diferencial iniciada no projeto de 2025 e prevê sua análise pedagógica, ampliação temática e elaboração de orientações de uso para docentes e licenciandos.</p>
+  <div class="conceito-grid">
+    <div class="conceito"><h4>Período de execução</h4><p>1º de março a 30 de novembro de 2026.</p></div>
+    <div class="conceito"><h4>Instituição</h4><p>Universidade do Estado do Rio Grande do Norte, Campus Avançado de Patu.</p></div>
+    <div class="conceito"><h4>Área</h4><p>Educação Matemática e tecnologias digitais no ensino de Cálculo.</p></div>
+    <div class="conceito"><h4>Coordenação</h4><p>Prof. Dr. Roberto Mariano de Araújo Filho.</p></div>
+  </div>
+</section>
+<section id="objetivos">
+  <h2>Objetivos</h2>
+  <p>Consolidar o e-book digital interativo de Cálculo por meio de análise crítica, expansão modular e produção de recursos instrucionais voltados à formação inicial de professores de Matemática.</p>
+  <ul>
+    <li>Analisar o material de Cálculo Diferencial produzido em 2025 e suas possibilidades de utilização pedagógica.</li>
+    <li>Desenvolver conteúdos e simulações sobre Cálculo Integral e Funções de Várias Variáveis.</li>
+    <li>Organizar exercícios e orientações que apoiem a utilização dos recursos digitais no ensino.</li>
+  </ul>
+</section>
+<section id="desenvolvimento">
+  <h2>Como o projeto foi estruturado</h2>
+  <p>A proposta articula análise documental do e-book, comparação com outros materiais didáticos, elaboração de planos de aula simulados e desenvolvimento de novos recursos digitais. As simulações em GeoGebra permitem explorar representações matemáticas dinamicamente, enquanto o texto em LaTeX sustenta a apresentação formal dos conteúdos.</p>
+  <div class="card-info"><p>Os planos de aula previstos no projeto são <strong>simulados</strong>. O projeto não descreve aplicação ou avaliação empírica do e-book em turmas de estudantes.</p></div>
+</section>
+<section id="produtos">
+  <h2>Produtos previstos no projeto</h2>
+  <div class="conceito-grid">
+    <div class="conceito"><h4>E-book interativo</h4><p>Revisão do material de Cálculo Diferencial, com acesso às simulações por QR codes.</p></div>
+    <div class="conceito"><h4>Expansão temática</h4><p>Módulos de Cálculo Integral e Funções de Várias Variáveis previstos na proposta de 2026.</p></div>
+    <div class="conceito"><h4>Exercícios digitais</h4><p>Banco de exercícios propostos e resolvidos, associado aos conteúdos do material.</p></div>
+    <div class="conceito"><h4>Guia instrucional</h4><p>Orientações para docentes e licenciandos sobre a integração pedagógica dos recursos.</p></div>
+  </div>
+  <p>A relação acima apresenta o escopo do projeto. Cada produto será identificado como concluído quando sua versão para divulgação estiver disponível.</p>
+</section>
+<section id="publicacao">
+  <h2>Publicação do e-book</h2>
+  <div class="card-alerta"><p><strong>Versão para publicação em preparação.</strong> O arquivo final do e-book será incluído nesta página após a emissão da ficha catalográfica e a consolidação da edição. Até lá, não há link de download para a obra.</p></div>
+</section>
+<section id="vinculacao">
+  <h2>Vinculação institucional</h2>
+  <div class="card-info">
+    <p><strong>Programa:</strong> Programa de Ensino de Graduação (PEG), edição 2026.</p>
+    <p><strong>Coordenação:</strong> Prof. Dr. Roberto Mariano de Araújo Filho.</p>
+    <p><strong>Unidade:</strong> Departamento de Matemática e Estatística, Campus Avançado de Patu, UERN.</p>
+    <p><strong>Grupo:</strong> <a href="../#inicio">GIDIAC — Grupo Interdisciplinar de Desenvolvimento de Inteligência Artificial e Competências Digitais</a>.</p>
+  </div>
+</section>
+</main>
+<script>
+  const secoes = document.querySelectorAll('section[id]');
+  const linksNav = document.querySelectorAll('nav.lateral-nav a.link-nav');
+  function atualizarNav(){
+    let atual = '';
+    secoes.forEach(s => { if (window.scrollY >= s.offsetTop - 60) atual = s.id; });
+    linksNav.forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === '#' + atual));
+  }
+  window.addEventListener('scroll', atualizarNav);
+  atualizarNav();
+  const btnMenu = document.getElementById('btnMenu');
+  const lateral = document.getElementById('lateral');
+  const overlay = document.getElementById('overlayMobile');
+  function fecharMenu(){ lateral.classList.remove('aberta'); overlay.classList.remove('visivel'); btnMenu.setAttribute('aria-expanded', 'false'); }
+  btnMenu.addEventListener('click', () => { lateral.classList.toggle('aberta'); overlay.classList.toggle('visivel'); btnMenu.setAttribute('aria-expanded', String(lateral.classList.contains('aberta'))); });
+  overlay.addEventListener('click', fecharMenu);
+  linksNav.forEach(a => a.addEventListener('click', fecharMenu));
+</script>
+</body>
+</html>
