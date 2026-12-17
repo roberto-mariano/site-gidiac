@@ -97,6 +97,10 @@
   .papel .desc h4{color:var(--azul); margin-bottom:.3rem; font-size:1rem}
   .papel .desc p{font-size:.9rem; margin-bottom:0}
 
+  .leitor-livro{width:100%; height:min(78vh, 760px); min-height:520px; background:#111; border:1px solid var(--borda); margin:1.3rem 0 .8rem}
+  .leitor-livro iframe{display:block; width:100%; height:100%; border:0}
+  .acesso-livro{font-size:.92rem}
+
   .destaque-frase{font-style:italic; color:var(--cinza); border-left:3px solid var(--destaque); padding:.4rem 1rem; margin:1.2rem 0; font-size:.98rem}
 
   .btn-menu{display:none; position:fixed; top:1rem; left:1rem; z-index:200; background:var(--azul); color:var(--branco); border:none; padding:.6rem .9rem; border-radius:4px; font-size:1.1rem; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.2)}
@@ -168,8 +172,12 @@
   <p>A relação acima apresenta o escopo do projeto. Cada produto será identificado como concluído quando sua versão para divulgação estiver disponível.</p>
 </section>
 <section id="publicacao">
-  <h2>Publicação do e-book</h2>
-  <div class="card-alerta"><p><strong>Versão para publicação em preparação.</strong> O arquivo final do e-book será incluído nesta página após a emissão da ficha catalográfica e a consolidação da edição. Até lá, não há link de download para a obra.</p></div>
+  <h2>Leia o e-book</h2>
+  <p><strong>Cálculo em Movimento: funções, limites e derivadas com simulações dinâmicas</strong> reúne o material interativo desenvolvido no PEG 2026. A edição com ficha catalográfica pode ser lida diretamente abaixo. Os QR codes da obra dão acesso às simulações no GeoGebra.</p>
+  <div class="leitor-livro">
+    <iframe src="https://designrr.page/?id=529680&amp;token=2733065373&amp;type=FP&amp;h=8234" title="Leitor do e-book Cálculo em Movimento" loading="eager" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <p class="acesso-livro">Se o leitor não carregar em seu navegador, <a href="https://designrr.page/?id=529680&amp;token=2733065373&amp;type=FP&amp;h=8234" target="_blank" rel="noopener noreferrer">abra o livro em uma nova aba</a>.</p>
 </section>
 <section id="vinculacao">
   <h2>Vinculação institucional</h2>
